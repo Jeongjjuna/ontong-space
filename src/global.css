@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 
 * {
     padding: 0;
@@ -11,8 +11,8 @@
 /* Colors and Styles (Default) */
 :root {
     --PrimaryColor: hsl(94, 59%, 35%);
-    --HoverColer: #bdf094;
-    --paleGreen: hsl(96, 75%, 89%);
+    --HoverColor: #bdf094;
+    --paleGreen: hsl(94, 75%, 89%);
     --whiteColor: hsl(0, 0%, 100%);
     --blackColor: hsl(0, 0%, 18%);
     --textColor: hsl(240, 1%, 48%);
@@ -60,6 +60,7 @@ img {
 .grid {
     display: grid;
     align-items: center;
+    gap: 1.5rem;
 }
 
 .btn {
@@ -73,7 +74,7 @@ img {
 }
 
 .btn .icon {
-    margin-left: .5rem;
+    margin-left: 5rem;
 }
 
 .btn:hover {
@@ -92,7 +93,7 @@ body {
 .container {
     position: relative;
     width: 95vw;
-    height: 95vw;
+    height: 95vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -101,3 +102,31 @@ body {
     border-radius: 1rem;
     box-shadow: 2px 2px 8px var(--greyText);
 }
+
+/* Hide the scroll thumb */
+::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

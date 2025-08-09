@@ -3,9 +3,9 @@
 </script>
 
 <template>
-
+  <div>Activity</div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
-</style>s
+</style>

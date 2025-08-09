@@ -3,9 +3,9 @@
 </script>
 
 <template>
-
+  <div>Listing</div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
 </style>
