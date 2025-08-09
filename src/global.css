@@ -10,8 +10,8 @@
 
 /* Colors and Styles (Default) */
 :root {
-    --PrimaryColor: hsl(94, 59%, 35%);
-    --HoverColor: #bdf094;
+    --primaryColor: hsl(94, 59%, 35%);
+    --hoverColor: #bdf094;
     --paleGreen: hsl(94, 75%, 89%);
     --whiteColor: hsl(0, 0%, 100%);
     --blackColor: hsl(0, 0%, 18%);
@@ -79,7 +79,7 @@ img {
 
 .btn:hover {
     background-color: var(--paleGreen);
-    color: var(--PrimaryColor);
+    color: var(--primaryColor);
 }
 
 body {

@@ -12,45 +12,41 @@ import {Icon} from "@iconify/vue";
 
     <div class="menuDiv">
       <h3 class="divTitle">
-        QUICK MENU
+        Profile
       </h3>
       <ul class="menuLists grid">
         <li class="listItem">
           <a href="#" class="menuLink flex">
-<!--            <Icon icon="mdi-light:home" style="font-size: 48px; color: red"></Icon>-->
-            <Icon icon="pixelarticons:clock" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:clock" width="24" height="24" />
             <span class="smallText">
-              Dash board
+              About Me
             </span>
           </a>
         </li>
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <!--            <Icon icon="mdi-light:home" style="font-size: 48px; color: red"></Icon>-->
-            <Icon icon="pixelarticons:downasaur" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:downasaur" width="24" height="24" />
             <span class="smallText">
-              My Orders
+              Tech Stack
             </span>
           </a>
         </li>
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <!--            <Icon icon="mdi-light:home" style="font-size: 48px; color: red"></Icon>-->
-            <Icon icon="pixelarticons:moon-star" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:moon-star" width="24" height="24" />
             <span class="smallText">
-              Explore
+              Github
             </span>
           </a>
         </li>
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <!--            <Icon icon="mdi-light:home" style="font-size: 48px; color: red"></Icon>-->
-            <Icon icon="pixelarticons:heart" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:heart" width="24" height="24" />
             <span class="smallText">
-              Products
+              LinkedIn
             </span>
           </a>
         </li>
@@ -59,12 +55,12 @@ import {Icon} from "@iconify/vue";
 
     <div class="settingsDiv">
       <h3 class="divTitle">
-        SETTINGS
+        MySpace
       </h3>
       <ul class="menuLists grid">
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon icon="pixelarticons:mood-happy" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:mood-happy" width="24" height="24" />
             <span class="smallText">
               Charts
             </span>
@@ -74,27 +70,27 @@ import {Icon} from "@iconify/vue";
         <li class="listItem">
           <a href="#" class="menuLink flex">
             <!--            <Icon icon="mdi-light:home" style="font-size: 48px; color: red"></Icon>-->
-            <Icon icon="pixelarticons:zap" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:zap" width="24" height="24" />
             <span class="smallText">
-              Trends
+              Story
             </span>
           </a>
         </li>
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon icon="pixelarticons:sun-alt" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:sun-alt" width="24" height="24" />
             <span class="smallText">
-              Contact
+              Book
             </span>
           </a>
         </li>
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon icon="pixelarticons:music" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:music" width="24" height="24" />
             <span class="smallText">
-              Billing
+              Blog
             </span>
           </a>
         </li>
@@ -102,14 +98,15 @@ import {Icon} from "@iconify/vue";
     </div>
 
     <div class="sideBarCard">
-      <Icon icon="quill:info" width="32" height="32" />
+      <Icon class="icon" icon="pixelarticons:code"/>
       <div class="cardContent">
         <div class="circle1"></div>
         <div class="circle1"></div>
 
-        <h3>Help Center</h3>
-        <p>Having trouble in Ontong Space, please contact us from for more questions.</p>
-        <button class="btn">Go to help center</button>
+        <h3>내 작은 공간, 어때요?</h3>
+        <p>불편한 점 있으면 알려 주세요.
+          우리 함께 코딩하며 더 좋은 세상을 그려나가요.</p>
+        <button class="btn">Code With me</button>
       </div>
     </div>
   </div>
@@ -138,7 +135,7 @@ import {Icon} from "@iconify/vue";
 
     h2{
       font-size: var(--h1FontSize);
-      color: var(--PrimaryColor);
+      color: var(--primaryColor);
     }
   }
 
@@ -158,26 +155,27 @@ import {Icon} from "@iconify/vue";
         &::before{
           position: absolute;
           content: '';
-          height: 100%;
+          height: 0;
           left: 0;
           width: 5px;
           bottom: 0;
           border-top-right-radius: 10px;
           border-bottom-right-radius: 10px;
-          background: var(--PrimaryColor);
+          background: var(--primaryColor);
         }
 
         .menuLink{
           color: var(--greyText);
           font-weight: 500;
+          transition: 0s;
           .icon {
-            margin-right: 5rem;
+            margin-right: .5rem;
           }
         }
 
         &:hover .menuLink{
-          color: var(--PrimaryColor);
-          transition: 0;
+          color: var(--primaryColor);
+          transition: 0s;
         }
 
         &:hover::before{
@@ -196,7 +194,7 @@ import {Icon} from "@iconify/vue";
 
     .icon{
       position: absolute;
-      background: var(--HoverColor);
+      background: var(--whiteColor);
       border: 10px solid var(--whiteColor);
       font-size: 3rem;
       border-radius: 50%;
@@ -209,7 +207,7 @@ import {Icon} from "@iconify/vue";
     .cardContent{
       position: relative;
       padding: 1rem;
-      background: var(--HoverColor);
+      background: var(--hoverColor);
       border-radius: 10px;
       overflow: hidden;
 
