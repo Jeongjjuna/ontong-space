@@ -17,7 +17,7 @@ import {Icon} from "@iconify/vue";
       <ul class="menuLists grid">
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:clock" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:clock"/>
             <span class="smallText">
               About Me
             </span>
@@ -26,7 +26,7 @@ import {Icon} from "@iconify/vue";
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:downasaur" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:downasaur"/>
             <span class="smallText">
               Tech Stack
             </span>
@@ -35,7 +35,7 @@ import {Icon} from "@iconify/vue";
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:moon-star" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:moon-star"/>
             <span class="smallText">
               Github
             </span>
@@ -44,7 +44,7 @@ import {Icon} from "@iconify/vue";
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:heart" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:heart"/>
             <span class="smallText">
               LinkedIn
             </span>
@@ -60,7 +60,7 @@ import {Icon} from "@iconify/vue";
       <ul class="menuLists grid">
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:mood-happy" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:mood-happy"/>
             <span class="smallText">
               Charts
             </span>
@@ -70,7 +70,7 @@ import {Icon} from "@iconify/vue";
         <li class="listItem">
           <a href="#" class="menuLink flex">
             <!--            <Icon icon="mdi-light:home" style="font-size: 48px; color: red"></Icon>-->
-            <Icon class="icon" icon="pixelarticons:zap" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:zap"/>
             <span class="smallText">
               Story
             </span>
@@ -79,7 +79,7 @@ import {Icon} from "@iconify/vue";
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:sun-alt" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:sun-alt"/>
             <span class="smallText">
               Book
             </span>
@@ -88,7 +88,7 @@ import {Icon} from "@iconify/vue";
 
         <li class="listItem">
           <a href="#" class="menuLink flex">
-            <Icon class="icon" icon="pixelarticons:music" width="24" height="24" />
+            <Icon class="icon" icon="pixelarticons:music"/>
             <span class="smallText">
               Blog
             </span>
@@ -113,7 +113,7 @@ import {Icon} from "@iconify/vue";
 </template>
 
 <style scoped lang="scss">
-.sideBar{
+.sideBar {
   background: var(--whiteColor);
   box-shadow: 1px 0 4px var(--greyText);
   max-width: 18%;
@@ -121,11 +121,11 @@ import {Icon} from "@iconify/vue";
   gap: 3rem;
   overflow: auto;
 
-  .logoDiv{
+  .logoDiv {
     padding: 1rem 1rem 0;
     cursor: pointer;
 
-    img{
+    img {
       background: var(--whiteColor);
       max-width: 100px;
       margin-right: .1rem;
@@ -133,26 +133,26 @@ import {Icon} from "@iconify/vue";
       padding: .2px;
     }
 
-    h2{
+    h2 {
       font-size: var(--h1FontSize);
       color: var(--primaryColor);
     }
   }
 
   .menuDiv, .settingsDiv {
-    .divTitle{
+    .divTitle {
       font-size: var(--h3FontSize);
       color: var(--blackColor);
       padding: 0 1.5rem 1.5rem;
     }
 
-    .menuLists{
-      .listItem{
+    .menuLists {
+      .listItem {
         padding: .2rem 1.5rem;
         width: 100%;
         position: relative;
 
-        &::before{
+        &::before {
           position: absolute;
           content: '';
           height: 0;
@@ -164,21 +164,24 @@ import {Icon} from "@iconify/vue";
           background: var(--primaryColor);
         }
 
-        .menuLink{
+        .menuLink {
           color: var(--greyText);
           font-weight: 500;
           transition: 0s;
+
           .icon {
             margin-right: .5rem;
+            width: 24px;
+            height: 100%;
           }
         }
 
-        &:hover .menuLink{
+        &:hover .menuLink {
           color: var(--primaryColor);
           transition: 0s;
         }
 
-        &:hover::before{
+        &:hover::before {
           height: 100%;
           transition: .3s ease;
         }
@@ -186,13 +189,13 @@ import {Icon} from "@iconify/vue";
     }
   }
 
-  .sideBarCard{
+  .sideBarCard {
     width: 100%;
     padding: 1rem;
     text-align: center;
     position: relative;
 
-    .icon{
+    .icon {
       position: absolute;
       background: var(--whiteColor);
       border: 10px solid var(--whiteColor);
@@ -204,14 +207,14 @@ import {Icon} from "@iconify/vue";
       z-index: 100;
     }
 
-    .cardContent{
+    .cardContent {
       position: relative;
       padding: 1rem;
       background: var(--hoverColor);
       border-radius: 10px;
       overflow: hidden;
 
-      h3{
+      h3 {
         font-size: var(--h3FontSize);
         margin-top: 1rem;
         padding: 1rem 0;
@@ -219,34 +222,34 @@ import {Icon} from "@iconify/vue";
         color: var(--blackColor);
       }
 
-      p{
+      p {
         font-size: var(--normalFontSize);
         color: var(--textColor);
         padding-bottom: 1rem;
         font-weight: 500;
       }
 
-      .btn{
+      .btn {
         position: relative;
         color: var(--textColor);
         z-index: 10000;
       }
 
-      .circle1, .circle2{
+      .circle1, .circle2 {
         position: absolute;
         background: var(--paleGreen);
         border-radius: 50%;
         opacity: .7;
       }
 
-      .circle1{
+      .circle1 {
         height: 100px;
         width: 100px;
         top: -50px;
         left: -50px;
       }
 
-      .circle2{
+      .circle2 {
         height: 150px;
         width: 150px;
         bottom: -80px;

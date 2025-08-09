@@ -13,7 +13,7 @@ import {Icon} from "@iconify/vue";
       <h1>My Listings</h1>
       <button class="btn flex">
         See All
-        <Icon class="icon" icon="pixelarticons:arrow-right" width="24" height="24"/>
+        <Icon class="icon" icon="pixelarticons:arrow-right"/>
       </button>
     </div>
 
@@ -122,11 +122,10 @@ import {Icon} from "@iconify/vue";
 
     .btn {
       border: 1px solid transparent;
-      font-weight: 700;
     }
 
     .btn:hover {
-      border: 1px solid var(--primary-color);
+      border: 1px solid var(--primaryColor);
     }
   }
 
