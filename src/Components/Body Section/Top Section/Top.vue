@@ -1,8 +1,47 @@
 <script setup lang="ts">
 import profile from '/Assets/profile.png'
 import inosuke from '/Assets/inosuke.png'
+import muichiro from '/Assets/muichiro.png'
 import video from '/Assets/video.mp4'
 import {Icon} from "@iconify/vue";
+import {onBeforeUnmount, onMounted, ref} from "vue";
+
+const currentDate = ref('')
+const currentTime = ref('')
+const utcOffset = ref('')
+
+function updateTime() {
+  const now = new Date()
+  const year = now.getFullYear()
+  const month = (now.getMonth() + 1).toString().padStart(2, '0')
+  const day = now.getDate().toString().padStart(2, '0')
+  const hours = now.getHours().toString().padStart(2, '0')
+  const minutes = now.getMinutes().toString().padStart(2, '0')
+  const seconds = now.getSeconds().toString().padStart(2, '0')
+
+  currentDate.value = `${year}.${month}.${day}`
+  // currentTime.value = `${hours}:${minutes}:${seconds}`
+  currentTime.value = `${hours}:${minutes}`
+
+
+  // UTC Offset 계산 (분 단위 → 시간 단위)
+  const offsetMinutes = now.getTimezoneOffset()
+  const offsetHours = -offsetMinutes / 60
+  const sign = offsetHours >= 0 ? '+' : '-'
+  utcOffset.value = `UTC${sign}${Math.abs(offsetHours)}`
+}
+
+let timerInterval: number
+
+onMounted(() => {
+  updateTime()
+  timerInterval = window.setInterval(updateTime, 1000)
+})
+
+onBeforeUnmount(() => {
+  clearInterval(timerInterval)
+})
+
 </script>
 
 <template>
@@ -16,6 +55,18 @@ import {Icon} from "@iconify/vue";
       <div class="searchBar flex">
         <input type="text" placeholder="Search Dashboard">
         <Icon class="icon" icon="pixelarticons:search" width="24" height="24"/>
+      </div>
+
+      <div class="timer flex">
+        <span class="date">
+          <Icon class="icon" icon="material-symbols:calendar-month-rounded"/>
+          {{ currentDate }}</span>
+        <span class="divider">|</span>
+        <span class="time">
+          <Icon class="icon" icon="material-symbols:nest-clock-farsight-analog-outline-rounded"/>
+          {{ currentTime }}
+        </span>
+        <span class="utc">( {{ utcOffset }} )</span>
       </div>
 
       <div class="adminDiv flex">
@@ -65,6 +116,7 @@ import {Icon} from "@iconify/vue";
 
           <div class="imgDiv">
             <img class="shake-image" :src="inosuke" alt="Image Name">
+            <img class="muichiro-image" :src="muichiro" alt="Image Name">
           </div>
 
         </div>
@@ -111,6 +163,44 @@ import {Icon} from "@iconify/vue";
         &:hover {
           color: var(--primaryColor);
         }
+      }
+
+
+    }
+
+    .timer {
+      width: 344px; /* 넉넉하게 고정 */
+      height: 48px; /* 세로도 고정해주면 더 안정적 */
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--whiteColor);
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: var(--h2FontSize);
+      font-weight: 600;
+      color: var(--textColor);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+      .date, .time {
+        display: flex;
+        align-items: center;
+
+        .icon{
+          margin-right: .5rem;
+        }
+      }
+
+      .divider {
+        opacity: 0.5;
+        font-weight: 300;
+      }
+
+      .utc {
+        font-size: 0.8rem;
+        margin-left: auto;
+        opacity: 0.6;
       }
 
 
@@ -229,7 +319,7 @@ import {Icon} from "@iconify/vue";
           content: '';
           position: absolute;
           height: 100%;
-          width: 100%;
+          width: 86%;
           background: var(--paleGreen);
           left: 0;
           bottom: 0;
@@ -275,6 +365,7 @@ import {Icon} from "@iconify/vue";
         }
 
         .imgDiv {
+          display: flex;
           transform: translateY(-20px);
 
           img {
@@ -304,8 +395,19 @@ import {Icon} from "@iconify/vue";
           }
 
           .shake-image {
-            animation: rotate-shake 1s steps(2, end) infinite;
+            animation: none;
             transform-origin: center center;
+          }
+
+          .shake-image:hover {
+            animation: rotate-shake 1s steps(2, end) infinite;
+          }
+
+          .muichiro-image {
+            height: 124px;
+            width: auto;
+            align-self: flex-end;
+            transform: translateX(-60px);
           }
 
         }

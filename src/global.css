@@ -10,6 +10,7 @@
 
 /* Colors and Styles (Default) */
 :root {
+    /* Green */
     --primaryColor: hsl(94, 59%, 35%);
     --hoverColor: #bdf094;
     --paleGreen: hsl(94, 75%, 89%);
@@ -19,6 +20,28 @@
     --bgColor: hsl(220, 10%, 94%);
     --greyText: rgb(190, 190, 190);
     --inputColor: hsl(330, 12%, 97%);
+
+    /* Purple */
+    /*--primaryColor: hsl(260, 60%, 45%);    !* 보라색 중간톤 *!*/
+    /*--hoverColor: hsl(260, 70%, 60%);      !* 연한 보라색 (호버용) *!*/
+    /*--paleGreen: hsl(260, 70%, 90%);       !* 아주 연한 보라색 *!*/
+    /*--whiteColor: hsl(0, 0%, 100%);        !* 그대로 흰색 *!*/
+    /*--blackColor: hsl(0, 0%, 18%);*/
+    /*--textColor: hsl(0, 8%, 71%);*/
+    /*--bgColor: hsl(220, 10%, 94%);*/
+    /*--greyText: rgb(190, 190, 190);*/
+    /*--inputColor: hsl(330, 12%, 97%);*/
+
+    /* Black & Yellow */
+    /*--primaryColor: hsl(45, 90%, 50%);*/
+    /*--hoverColor: hsl(45, 100%, 70%);*/
+    /*--paleGreen: hsl(45, 100%, 90%);*/
+    /*--whiteColor: hsl(0, 0%, 18%);*/
+    /*--blackColor: hsl(45, 100%, 70%);*/
+    /*--textColor: hsl(45, 100%, 90%);*/
+    /*--bgColor: hsl(0, 0%, 15%);*/
+    /*--greyText: rgb(190, 190, 190);*/
+    /*--inputColor: hsl(0, 0%, 27%);*/
 
     /* Font and Typography */
     --biggestFontSize: 2.5rem;
