@@ -16,16 +16,24 @@ import Activity from "@/Components/Body Section/Activity  Section/Activity.vue";
 </template>
 
 <style scoped lang="scss">
-.mainContent{
+.mainContent {
   width: 88%;
   height: 100%;
   padding: 2rem;
   overflow: auto;
 
-  .bottom{
+  .bottom {
     margin-top: 2rem;
     gap: 2rem;
     align-items: flex-start;
+  }
+}
+
+@media screen and (max-width: 1300px) {
+  .mainContent {
+    .bottom {
+      flex-direction: column;
+    }
   }
 }
 </style>

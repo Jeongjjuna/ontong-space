@@ -120,6 +120,19 @@ onBeforeUnmount(() => {
           </div>
 
         </div>
+
+        <div class="sideBarCard">
+          <Icon class="icon" icon="pixelarticons:code"/>
+          <div class="cardContent">
+            <div class="circle1"></div>
+            <div class="circle1"></div>
+
+            <h3>내 작은 공간, 어때요?</h3>
+            <p>불편한 점 있으면 알려 주세요.
+              우리 함께 코딩하며 더 좋은 세상을 그려나가요.</p>
+            <button class="btn">Code With me</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -187,7 +200,7 @@ onBeforeUnmount(() => {
         display: flex;
         align-items: center;
 
-        .icon{
+        .icon {
           margin-right: .5rem;
         }
       }
@@ -327,6 +340,7 @@ onBeforeUnmount(() => {
         }
 
         .textDiv {
+          white-space: nowrap;
           z-index: 100;
 
           h1 {
@@ -410,6 +424,174 @@ onBeforeUnmount(() => {
             transform: translateX(-60px);
           }
 
+        }
+      }
+
+      .sideBarCard {
+        display: none;
+        width: 100%;
+        padding: 1rem;
+        text-align: center;
+        position: relative;
+
+        .icon {
+          position: absolute;
+          background: var(--whiteColor);
+          border: 10px solid var(--whiteColor);
+          font-size: 3rem;
+          border-radius: 50%;
+          top: -8px;
+          right: 50%;
+          transform: translate(50%);
+          z-index: 100;
+        }
+
+        .cardContent {
+          position: relative;
+          padding: 1rem;
+          background: var(--hoverColor);
+          border-radius: 10px;
+          overflow: hidden;
+
+          h3 {
+            font-size: var(--h3FontSize);
+            margin-top: 1rem;
+            padding: 1rem 0;
+            font-weight: 800;
+            color: var(--blackColor);
+          }
+
+          p {
+            font-size: var(--normalFontSize);
+            color: var(--textColor);
+            padding-bottom: 1rem;
+            font-weight: 500;
+          }
+
+          .btn {
+            position: relative;
+            color: var(--textColor);
+            z-index: 10000;
+          }
+
+          .circle1, .circle2 {
+            position: absolute;
+            background: var(--paleGreen);
+            border-radius: 50%;
+            opacity: .7;
+          }
+
+          .circle1 {
+            height: 100px;
+            width: 100px;
+            top: -50px;
+            left: -50px;
+          }
+
+          .circle2 {
+            height: 150px;
+            width: 150px;
+            bottom: -80px;
+            right: -70px;
+            z-index: 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1560px) {
+  .headerSection {
+    .searchBar {
+      display: none;
+    }
+    .timer {
+      display: none !important;
+    }
+  }
+}
+
+@media screen and (max-width: 1300px) {
+  .topSection {
+    .cardSection {
+      flex-direction: column;
+
+      .rightCard, .leftCard {
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .leftCard {
+        margin-top: 2rem;
+        align-self: flex-start;
+        height: 10px;
+
+        .sideBarCard {
+          display: block;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 990px) {
+  .topSection {
+    .headerSection {
+      .adminDiv{
+        display: none;
+      }
+
+      .title{
+        text-align: center;
+        margin: auto;
+      }
+    }
+
+    .cardSection {
+      .leftCard {
+        align-self: flex-end;
+        .sideBarCard {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 620px) {
+  .topSection {
+    .cardSection {
+      .rightCard {
+        text-align: center;
+
+        .buttons {
+          margin: auto;
+          flex-direction: column;
+
+          .btn{
+            width: 100%;
+          }
+        }
+      }
+
+      .leftCard {
+        .main{
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .textDiv{
+            margin: auto;
+          }
+          &::before{
+            width: 100% !important;
+          }
+
+          .imgDiv{
+            display: none;
+          }
         }
       }
     }

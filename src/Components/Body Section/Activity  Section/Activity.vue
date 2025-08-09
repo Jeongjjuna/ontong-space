@@ -89,6 +89,7 @@ import {Icon} from "@iconify/vue";
     }
 
     .btn {
+      white-space: nowrap;
       border: 1px solid transparent;
     }
 
@@ -137,6 +138,13 @@ import {Icon} from "@iconify/vue";
       }
     }
   }
+}
 
+@media screen and (max-width: 1300px) {
+  .activitySection {
+    .heading {
+      margin-right: 2rem;
+    }
+  }
 }
 </style>

@@ -42,6 +42,30 @@ import {Icon} from "@iconify/vue";
         <img :src="moon" alt="Image Name">
         <h3>Annual Vince</h3>
       </div>
+
+      <div class="singleItem">
+        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
+        <img :src="moon" alt="Image Name">
+        <h3>Annual Vince</h3>
+      </div>
+
+      <div class="singleItem">
+        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
+        <img :src="moon" alt="Image Name">
+        <h3>Annual Vince</h3>
+      </div>
+
+      <div class="singleItem">
+        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
+        <img :src="moon" alt="Image Name">
+        <h3>Annual Vince</h3>
+      </div>
+
+      <div class="singleItem">
+        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
+        <img :src="moon" alt="Image Name">
+        <h3>Annual Vince</h3>
+      </div>
     </div>
 
     <div class="sellers flex">
@@ -121,6 +145,7 @@ import {Icon} from "@iconify/vue";
     }
 
     .btn {
+      white-space: nowrap;
       border: 1px solid transparent;
     }
 
@@ -134,7 +159,7 @@ import {Icon} from "@iconify/vue";
     margin: 1rem 0;
     gap: 1rem;
     flex-wrap: wrap;
-    justify-content: space-between;
+    justify-content: flex-start;
 
     .singleItem {
       position: relative;
@@ -226,6 +251,29 @@ import {Icon} from "@iconify/vue";
             }
           }
         }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1560px) {
+  .listingSection {
+    .secContainer {
+      justify-content: center;
+
+      .singleItem {
+        width: calc(50% - 1rem);
+        height: 120px;
+      }
+    }
+
+    .sellers {
+      flex-direction: column;  /* 가로에서 세로로 변경 */
+      gap: 2rem;              /* 위아래 간격 좀 더 줌 */
+
+      .topSellers,
+      .featuredSellers {
+        width: 100%;          /* 한 줄 꽉 채우기 */
       }
     }
   }

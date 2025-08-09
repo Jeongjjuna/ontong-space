@@ -117,6 +117,7 @@ import {Icon} from "@iconify/vue";
   background: var(--whiteColor);
   box-shadow: 1px 0 4px var(--greyText);
   max-width: 18%;
+  min-width: 150px;
   height: 100%;
   gap: 3rem;
   overflow: auto;
@@ -255,6 +256,66 @@ import {Icon} from "@iconify/vue";
         bottom: -80px;
         right: -70px;
         z-index: 1;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1300px) {
+  .sideBar{
+    .logoDiv{
+      flex-direction: column;
+
+      h2{
+        margin-top: 24px;
+        font-size: var(--h3FontSize);
+      }
+    }
+
+    .sideBarCard {
+      display: none;
+    }
+  }
+}
+
+@media screen and (max-width: 745px) {
+  .sideBar {
+    min-width: 54px;
+
+    .logoDiv{
+      text-align: center;
+      margin: auto;
+      padding: 1.5rem .5rem 0;
+
+      .img{
+        max-width: 50px;
+        margin: 0;
+        border-radius: 10px;
+        padding: .5rem;
+      }
+      h2{
+        display: none;
+      }
+    }
+
+    .divTitle, .smallText{
+      display: none;
+    }
+
+    .menuDiv, .settingsDiv {
+      .menuLists{
+        .listItem{
+          padding: .2rem .5rem;
+
+          .menuLink{
+            justify-content: center;
+            .icon {
+              margin: 0;
+              width: 28px;
+              height: auto;
+            }
+          }
+        }
       }
     }
   }
