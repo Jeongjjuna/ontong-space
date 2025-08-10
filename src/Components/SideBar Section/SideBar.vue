@@ -263,6 +263,8 @@ import {Icon} from "@iconify/vue";
 
 @media screen and (max-width: 1660px) {
   .sideBar{
+    min-width: 12%;
+
     .logoDiv{
       flex-direction: column;
 
