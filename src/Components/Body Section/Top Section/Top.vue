@@ -42,6 +42,17 @@ onBeforeUnmount(() => {
   clearInterval(timerInterval)
 })
 
+const allIcons = [
+  "devicon:kotlin", "devicon:java", "devicon:spring", "devicon:junit",
+  "devicon:gradle", "devicon:mysql", "devicon:redis", "devicon:docker",
+  "devicon:kubernetes", "devicon:nats", "devicon:python", "devicon:linux",
+  "devicon:amazonwebservices-wordmark", "devicon:git", "devicon:github",
+  "devicon:githubactions", "devicon:vuejs", "devicon:react", "devicon:vitejs"
+]
+
+const visibleIcons = allIcons.slice(0, 7) // 처음 5개만 보여줌
+const showAll = ref(false)
+
 </script>
 
 <template>
@@ -93,7 +104,24 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
+      <div class="middleCard flex">
+        <div class="todoWrapper">
+          <div class="todoDiv flex" @mouseenter="showAll = true" @mouseleave="showAll = false">
+            <Icon v-for="(icon, index) in visibleIcons" :key="index" :icon="icon" class="icon"/>
+            <div class="moreIcons" v-if="showAll">
+              <Icon v-for="(icon, index) in allIcons" :key="'all-' + index" :icon="icon" class="icon"/>
+            </div>
+          </div>
+        </div>
+        <div class="solvedAcDiv">
+          <a href="https://solved.ac/wlgns2234/" target="_blank">
+            <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=wlgns2234" alt="Solved.ac Profile">
+          </a>
+        </div>
+      </div>
+
       <div class="leftCard flex">
+
         <div class="main flex">
 
           <div class="textDiv">
@@ -318,6 +346,113 @@ onBeforeUnmount(() => {
       }
     }
 
+    .middleCard {
+      flex-direction: column;
+
+      .todoWrapper {
+        position: relative;
+
+        .todoDiv {
+          position: relative;
+
+          .icon {
+            height: 40px;
+            width: 40px;
+            margin: 2px;
+            padding: 4px;
+            border: 1px solid var(--greyText);
+            border-radius: 50%;
+            background: var(--whiteColor);
+            transition: transform 0.2s ease;
+
+            &:hover {
+              transform: scale(1.1);
+            }
+          }
+
+          .moreIcons {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px); // 시작 위치
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+
+            width: fit-content;
+            min-width: 200px;
+
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2s ease, transform 2s ease, visibility 2s ease;
+
+            .icon {
+              height: 40px;
+              width: 40px;
+              padding: 4px;
+              transition: transform 0.2s ease;
+
+              &:hover {
+                transform: scale(1.1);
+              }
+            }
+
+            &::before {
+              content: "";
+              position: absolute;
+              top: -10px;
+              left: 50%;
+              transform: translateX(-50%);
+              border-width: 0 10px 10px 10px;
+              border-style: solid;
+              border-color: transparent transparent rgba(255, 255, 255, 0.95) transparent;
+              opacity: 0;
+              transition: opacity 2s ease;
+            }
+          }
+
+          &:hover {
+            .moreIcons {
+              opacity: 1;
+              visibility: visible;
+              transform: translateX(-50%) translateY(0); // 원래 위치로 이동
+
+              &::before {
+                opacity: 1;
+              }
+            }
+          }
+        }
+      }
+
+
+      .solvedAcDiv {
+        height: 160px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+
+        a {
+          display: block;
+          height: 100%;
+        }
+
+        img {
+          height: 100%; // 세로에 맞춰줌
+          width: auto; // 가로는 비율에 따라 자동
+          display: block;
+        }
+      }
+    }
+
+
     .leftCard {
       flex-basis: 50%;
 
@@ -501,18 +636,7 @@ onBeforeUnmount(() => {
   }
 }
 
-@media screen and (max-width: 1560px) {
-  .headerSection {
-    .searchBar {
-      display: none;
-    }
-    .timer {
-      display: none !important;
-    }
-  }
-}
-
-@media screen and (max-width: 1300px) {
+@media screen and (max-width: 1660px) {
   .topSection {
     .cardSection {
       flex-direction: column;
@@ -520,6 +644,10 @@ onBeforeUnmount(() => {
       .rightCard, .leftCard {
         width: 100%;
         flex-basis: 100%;
+      }
+
+      .middleCard {
+        align-self: flex-start;
       }
 
       .leftCard {
@@ -535,14 +663,26 @@ onBeforeUnmount(() => {
   }
 }
 
+@media screen and (max-width: 1560px) {
+  .headerSection {
+    .searchBar {
+      display: none;
+    }
+
+    .timer {
+      display: none !important;
+    }
+  }
+}
+
 @media screen and (max-width: 990px) {
   .topSection {
     .headerSection {
-      .adminDiv{
+      .adminDiv {
         display: none;
       }
 
-      .title{
+      .title {
         text-align: center;
         margin: auto;
       }
@@ -551,6 +691,7 @@ onBeforeUnmount(() => {
     .cardSection {
       .leftCard {
         align-self: flex-end;
+
         .sideBarCard {
           display: none;
         }
@@ -569,27 +710,28 @@ onBeforeUnmount(() => {
           margin: auto;
           flex-direction: column;
 
-          .btn{
+          .btn {
             width: 100%;
           }
         }
       }
 
       .leftCard {
-        .main{
+        .main {
           width: 100%;
           display: flex;
           align-items: center;
           justify-content: center;
 
-          .textDiv{
+          .textDiv {
             margin: auto;
           }
-          &::before{
+
+          &::before {
             width: 100% !important;
           }
 
-          .imgDiv{
+          .imgDiv {
             display: none;
           }
         }
