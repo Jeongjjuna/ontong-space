@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import moon from '/Assets/moon.png'
 import user1 from '/Assets/moon.png'
 import user2 from '/Assets/moon.png'
 import user3 from '/Assets/moon.png'
@@ -10,7 +9,7 @@ import {Icon} from "@iconify/vue";
 <template>
   <div class="listingSection">
     <div class="heading flex">
-      <h1>My Listings</h1>
+      <h1>My Books</h1>
       <button class="btn flex">
         See All
         <Icon class="icon" icon="pixelarticons:arrow-right"/>
@@ -19,53 +18,67 @@ import {Icon} from "@iconify/vue";
 
     <div class="secContainer flex">
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <!--        <Icon class="icon" icon="pixel:heart-solid" />-->
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791192312880.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788966263370.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788966264445.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791140712052.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791140713813.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791158395643.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791192469744.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
 
-      <div class="singleItem">
-        <Icon class="icon" icon="pixelarticons:heart" width="24" height="24"/>
-        <img :src="moon" alt="Image Name">
-        <h3>Annual Vince</h3>
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791169213486.jpg"
+             alt="Annual Vince Book Cover"/>
       </div>
+
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791162245385.jpg"
+             alt="Annual Vince Book Cover"/>
+      </div>
+
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9791158392758.jpg"
+             alt="Annual Vince Book Cover"/>
+      </div>
+
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788980783052.jpg"
+             alt="Annual Vince Book Cover"/>
+      </div>
+
+      <div class="singleItem flex">
+        <img src="https://contents.kyobobook.co.kr/sih/fit-in/458x0/pdt/9788997924240.jpg"
+             alt="Annual Vince Book Cover"/>
+      </div>
+
     </div>
 
     <div class="sellers flex">
@@ -163,39 +176,36 @@ import {Icon} from "@iconify/vue";
 
     .singleItem {
       position: relative;
+      box-sizing: border-box;
       width: 150px;
       height: 170px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
+      justify-content: center;
       align-items: center;
-      flex-direction: column;
-      padding: 1rem;
-      border-radius: 10px;
-      background: var(--itemCardColor);
 
       &:hover {
-        background: var(--itemCardHover);
-        box-shadow: 0 2px 2px var(--inputColor);
+        transform: scale(1.1);
       }
 
       img {
-        max-width: 100px;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
       }
 
       .icon {
+        width: 24px;
+        height: 24px;
         position: absolute;
         top: 10px;
         right: 10px;
-        color: var(--primaryColor);
-      }
-
-      .h3 {
-        font-size: var(--h3FontSize);
-        color: var(--blackColor);
-        padding: 1rem 0;
+        color: red;
       }
     }
   }
-
 
   .sellers {
     width: 100%;
@@ -263,17 +273,18 @@ import {Icon} from "@iconify/vue";
 
       .singleItem {
         width: calc(50% - 1rem);
-        height: 120px;
+        height: 280px;
+        justify-content: center;
       }
     }
 
     .sellers {
-      flex-direction: column;  /* 가로에서 세로로 변경 */
-      gap: 2rem;              /* 위아래 간격 좀 더 줌 */
+      flex-direction: column; /* 가로에서 세로로 변경 */
+      gap: 2rem; /* 위아래 간격 좀 더 줌 */
 
       .topSellers,
       .featuredSellers {
-        width: 100%;          /* 한 줄 꽉 채우기 */
+        width: 100%; /* 한 줄 꽉 채우기 */
       }
     }
   }
