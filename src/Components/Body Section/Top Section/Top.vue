@@ -105,19 +105,28 @@ const showAll = ref(false)
       </div>
 
       <div class="middleCard flex">
-        <div class="todoWrapper">
-          <div class="todoDiv flex" @mouseenter="showAll = true" @mouseleave="showAll = false">
-            <Icon v-for="(icon, index) in visibleIcons" :key="index" :icon="icon" class="icon"/>
-            <div class="moreIcons" v-if="showAll">
-              <Icon v-for="(icon, index) in allIcons" :key="'all-' + index" :icon="icon" class="icon"/>
+        <div class="techBox">
+          <div class="techStackDiv">
+            <div class="techIconDiv flex" @mouseenter="showAll = true" @mouseleave="showAll = false">
+              <Icon v-for="(icon, index) in visibleIcons" :key="index" :icon="icon" class="icon"/>
+              <div class="moreIcons" v-if="showAll">
+                <Icon v-for="(icon, index) in allIcons" :key="'all-' + index" :icon="icon" class="icon"/>
+              </div>
             </div>
           </div>
+          <div class="solvedAcDiv">
+            <a href="https://solved.ac/wlgns2234/" target="_blank">
+              <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=wlgns2234" alt="Solved.ac Profile">
+            </a>
+          </div>
         </div>
-        <div class="solvedAcDiv">
-          <a href="https://solved.ac/wlgns2234/" target="_blank">
-            <img src="https://mazassumnida.wtf/api/v2/generate_badge?boj=wlgns2234" alt="Solved.ac Profile">
-          </a>
+
+        <div class="githubBox flex">
+          <div class="githubGrass">
+            <img src="https://ghchart.rshah.org/jeongjjuna" alt="GitHub chart"/>
+          </div>
         </div>
+
       </div>
 
       <div class="leftCard flex">
@@ -277,7 +286,7 @@ const showAll = ref(false)
 
   .cardSection {
     margin-top: 3rem;
-    gap: 1rem;
+    gap: 2rem;
 
     .rightCard {
       position: relative;
@@ -347,55 +356,24 @@ const showAll = ref(false)
     }
 
     .middleCard {
-      flex-direction: column;
 
-      .todoWrapper {
-        position: relative;
+      .techBox {
+        flex-direction: column;
 
-        .todoDiv {
+        .techStackDiv {
           position: relative;
 
-          .icon {
-            height: 40px;
-            width: 40px;
-            margin: 2px;
-            padding: 4px;
-            border: 1px solid var(--greyText);
-            border-radius: 50%;
-            background: var(--whiteColor);
-            transition: transform 0.2s ease;
-
-            &:hover {
-              transform: scale(1.1);
-            }
-          }
-
-          .moreIcons {
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%) translateY(10px); // 시작 위치
-            margin-top: 10px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            z-index: 1000;
-
-            width: fit-content;
-            min-width: 200px;
-
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 2s ease, transform 2s ease, visibility 2s ease;
+          .techIconDiv {
+            position: relative;
 
             .icon {
               height: 40px;
               width: 40px;
+              margin: 2px;
               padding: 4px;
+              border: 1px solid var(--greyText);
+              border-radius: 50%;
+              background: var(--whiteColor);
               transition: transform 0.2s ease;
 
               &:hover {
@@ -403,52 +381,91 @@ const showAll = ref(false)
               }
             }
 
-            &::before {
-              content: "";
-              position: absolute;
-              top: -10px;
-              left: 50%;
-              transform: translateX(-50%);
-              border-width: 0 10px 10px 10px;
-              border-style: solid;
-              border-color: transparent transparent rgba(255, 255, 255, 0.95) transparent;
-              opacity: 0;
-              transition: opacity 2s ease;
-            }
-          }
-
-          &:hover {
             .moreIcons {
-              opacity: 1;
-              visibility: visible;
-              transform: translateX(-50%) translateY(0); // 원래 위치로 이동
+              position: absolute;
+              top: 100%;
+              left: 50%;
+              transform: translateX(-50%) translateY(10px); // 시작 위치
+              margin-top: 10px;
+              display: grid;
+              grid-template-columns: repeat(4, 1fr);
+              gap: 8px;
+              background: rgba(255, 255, 255, 0.95);
+              padding: 15px;
+              border-radius: 10px;
+              box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+              z-index: 1000;
+
+              width: fit-content;
+              min-width: 200px;
+
+              opacity: 0;
+              visibility: hidden;
+              transition: opacity 2s ease, transform 2s ease, visibility 2s ease;
+
+              .icon {
+                height: 40px;
+                width: 40px;
+                padding: 4px;
+                transition: transform 0.2s ease;
+
+                &:hover {
+                  transform: scale(1.1);
+                }
+              }
 
               &::before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-width: 0 10px 10px 10px;
+                border-style: solid;
+                border-color: transparent transparent rgba(255, 255, 255, 0.95) transparent;
+                opacity: 0;
+                transition: opacity 2s ease;
+              }
+            }
+
+            &:hover {
+              .moreIcons {
                 opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0); // 원래 위치로 이동
+
+                &::before {
+                  opacity: 1;
+                }
               }
             }
           }
         }
+
+        .solvedAcDiv {
+          height: 160px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 0;
+
+          a {
+            display: block;
+            height: 100%;
+          }
+
+          img {
+            height: 100%; // 세로에 맞춰줌
+            width: auto; // 가로는 비율에 따라 자동
+            display: block;
+          }
+        }
+
       }
 
-
-      .solvedAcDiv {
-        height: 160px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 0;
-
-        a {
-          display: block;
-          height: 100%;
-        }
-
-        img {
-          height: 100%; // 세로에 맞춰줌
-          width: auto; // 가로는 비율에 따라 자동
-          display: block;
-        }
+      .githubBox {
+        display: none;
+        margin-left: 2rem;
       }
     }
 
@@ -647,7 +664,18 @@ const showAll = ref(false)
       }
 
       .middleCard {
-        align-self: flex-start;
+        width: 100%;
+        justify-content: space-between;
+
+        .githubBox {
+          display: flex;
+          flex-grow: 1;
+
+          .githubGrass {
+            width: 100%;
+            height: 100%;
+          }
+        }
       }
 
       .leftCard {
@@ -675,6 +703,22 @@ const showAll = ref(false)
   }
 }
 
+@media screen and (max-width: 1300px) {
+  .topSection {
+    .cardSection {
+      .middleCard {
+        flex-direction: column;
+        align-items: start;
+
+        .githubBox{
+          width: 100%;
+          margin: 24px 0 24px 0;
+        }
+      }
+    }
+  }
+}
+
 @media screen and (max-width: 990px) {
   .topSection {
     .headerSection {
@@ -693,6 +737,12 @@ const showAll = ref(false)
         align-self: flex-end;
 
         .sideBarCard {
+          display: none;
+        }
+      }
+
+      .middleCard {
+        .githubBox{
           display: none;
         }
       }
